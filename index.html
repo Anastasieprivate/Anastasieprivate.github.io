@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070916">
+  <meta name="description" content="Un paysage cosmique calme et immersif.">
+  <title>Cosmos</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #070916;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      background: var(--night);
+    }
+
+    #stage {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 52%, rgba(70, 49, 133, .24), transparent 44%),
+        radial-gradient(ellipse at 15% 20%, rgba(30, 103, 137, .14), transparent 38%),
+        radial-gradient(ellipse at 85% 82%, rgba(112, 48, 122, .12), transparent 39%),
+        linear-gradient(155deg, #040611 0%, #0a0b1c 52%, #03050d 100%);
+    }
+
+    #starfield, #dust {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #starfield { z-index: -1; }
+    #dust { z-index: 2; }
+
+    .nebula {
+      position: absolute;
+      z-index: -1;
+      width: 115vw;
+      height: 85vh;
+      left: -7vw;
+      top: 8%;
+      border-radius: 50%;
+      filter: blur(76px);
+      opacity: .17;
+      background: conic-gradient(
+        from 20deg,
+        transparent,
+        #5d43b0,
+        #247b99,
+        transparent,
+        #a64b91,
+        transparent
+      );
+      animation: nebulaTurn 48s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes nebulaTurn {
+      to { transform: rotate(360deg) scale(1.12); }
+    }
+
+    .orbit {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 50%;
+      width: min(82vw, 690px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(191, 173, 255, .09);
+      border-radius: 50%;
+      box-shadow:
+        0 0 90px rgba(119, 91, 204, .07),
+        inset 0 0 80px rgba(104, 159, 220, .035);
+      animation: orbitPulse 12s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: '';
+      position: absolute;
+      inset: 8%;
+      border: 1px solid rgba(165, 219, 255, .075);
+      border-radius: 50%;
+      animation: orbitRotate 100s linear infinite;
+    }
+
+    .orbit::after {
+      inset: 21%;
+      border-style: dashed;
+      border-color: rgba(213, 176, 255, .09);
+      animation-direction: reverse;
+      animation-duration: 76s;
+    }
+
+    @keyframes orbitRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitPulse {
+      50% {
+        box-shadow:
+          0 0 115px rgba(119, 91, 204, .12),
+          inset 0 0 90px rgba(104, 159, 220, .055);
+      }
+    }
+
+    .planet {
+      position: absolute;
+      z-index: 1;
+      border-radius: 50%;
+      opacity: 0;
+      filter: drop-shadow(0 0 22px currentColor);
+      animation: planetAppear 3s ease forwards, planetFloat 19s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .planet.one {
+      width: clamp(58px, 9vw, 120px);
+      aspect-ratio: 1;
+      left: 10%;
+      top: 22%;
+      color: #7899e8;
+      background: radial-gradient(circle at 28% 24%, #e0eeff, #6e81c9 38%, #22284f 74%, #080b19);
+      animation-delay: .8s, 3.8s;
+    }
+
+    .planet.two {
+      width: clamp(24px, 3.5vw, 45px);
+      aspect-ratio: 1;
+      right: 13%;
+      bottom: 20%;
+      color: #d89bf3;
+      background: radial-gradient(circle at 28% 24%, #ffeaff, #bd75db 38%, #3d1854 80%);
+      animation-delay: 1.4s, 4.8s;
+    }
+
+    .planet.three {
+      width: clamp(13px, 1.8vw, 24px);
+      aspect-ratio: 1;
+      right: 23%;
+      top: 15%;
+      color: #8ee4f2;
+      background: radial-gradient(circle at 28% 24%, #eaffff, #6ac6dc 38%, #16445e 80%);
+      animation-delay: 2s, 5.8s;
+    }
+
+    @keyframes planetAppear {
+      to { opacity: .76; }
+    }
+
+    @keyframes planetFloat {
+      50% { transform: translate(8px, -12px); }
+    }
+
+    .orbit-spark {
+      position: absolute;
+      z-index: 3;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #e7ddff;
+      box-shadow: 0 0 13px 4px rgba(168, 138, 255, .42);
+      pointer-events: none;
+      animation: sparkDrift 18s linear infinite;
+    }
+
+    .orbit-spark.second {
+      animation-duration: 23s;
+      animation-delay: -8s;
+      opacity: .52;
+    }
+
+    @keyframes sparkDrift {
+      0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+      15% { opacity: .65; }
+      55% { transform: translate(30vw, -15vh) scale(1.15); opacity: .45; }
+      100% { transform: translate(-12vw, 15vh) scale(.5); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .orbit { width: min(94vw, 560px); }
+      .nebula { width: 145vw; left: -22vw; opacity: .15; }
+      .planet.one { left: 7%; top: 21%; }
+      .planet.two { right: 9%; bottom: 19%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" aria-label="Arrière-plan cosmique animé">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="planet one" aria-hidden="true"></div>
+    <div class="planet two" aria-hidden="true"></div>
+    <div class="planet three" aria-hidden="true"></div>
+    <div class="orbit-spark" style="left:17%;top:32%" aria-hidden="true"></div>
+    <div class="orbit-spark second" style="right:20%;top:63%" aria-hidden="true"></div>
+  </main>
+
+  <!-- Place musique-extrait.mp3 in the same folder as this index.html file. -->
+  <audio id="ambience" src="musique-extrait.mp3" preload="auto" loop playsinline></audio>
+
+  <script>
+    'use strict';
+
+    const starCanvas = document.getElementById('starfield');
+    const dustCanvas = document.getElementById('dust');
+    const starCtx = starCanvas.getContext('2d');
+    const dustCtx = dustCanvas.getContext('2d');
+    const ambience = document.getElementById('ambience');
+
+    let width = 0;
+    let height = 0;
+    let stars = [];
+    let dust = [];
+    let animationFrame = 0;
+    let audioFadeFrame = 0;
+    let musicStarted = false;
+
+    const MUSIC_LEVEL = 0.28;
+
+    function fadeMusic(target, duration) {
+      cancelAnimationFrame(audioFadeFrame);
+      const from = ambience.volume;
+      const started = performance.now();
+
+      function step(now) {
+        const progress = Math.min(1, (now - started) / duration);
+        const eased = progress * progress * (3 - 2 * progress);
+        ambience.volume = Math.max(0, Math.min(1, from + (target - from) * eased));
+        if (progress < 1) audioFadeFrame = requestAnimationFrame(step);
+      }
+
+      audioFadeFrame = requestAnimationFrame(step);
+    }
+
+    async function startMusic() {
+      if (musicStarted || !ambience.paused) return;
+      ambience.volume = 0;
+
+      try {
+        await ambience.play();
+        musicStarted = true;
+        fadeMusic(MUSIC_LEVEL, 3800);
+      } catch (error) {
+        // La lecture peut être bloquée jusqu'au premier toucher ou clic.
+      }
+    }
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      [starCanvas, dustCanvas].forEach(canvas => {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+      });
+
+      starCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      dustCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      stars = Array.from(
+        { length: Math.min(340, Math.floor(width * height / 2900)) },
+        () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.25 + .15,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * .005 + .001
+        })
+      );
+
+      dust = Array.from({ length: 72 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.25 + .2,
+        velocity: Math.random() * .16 + .035,
+        alpha: Math.random() * .2 + .035,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawFrame(time) {
+      starCtx.clearRect(0, 0, width, height);
+
+      for (const star of stars) {
+        const opacity = .2 + .8 * (.5 + .5 * Math.sin(time * star.speed + star.phase));
+        starCtx.fillStyle = `rgba(220,232,255,${opacity})`;
+        starCtx.beginPath();
+        starCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        starCtx.fill();
+      }
+
+      dustCtx.clearRect(0, 0, width, height);
+      for (const particle of dust) {
+        particle.y -= particle.velocity;
+        if (particle.y < -3) {
+          particle.y = height + 3;
+          particle.x = Math.random() * width;
+        }
+
+        const opacity = particle.alpha * (.65 + .35 * Math.sin(time * .001 + particle.phase));
+        dustCtx.fillStyle = `rgba(196,168,255,${opacity})`;
+        dustCtx.beginPath();
+        dustCtx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        dustCtx.fill();
+      }
+
+      animationFrame = requestAnimationFrame(drawFrame);
+    }
+
+    resizeCanvas();
+    animationFrame = requestAnimationFrame(drawFrame);
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    // Tente le démarrage automatique, puis réessaie au premier geste sur mobile.
+    startMusic();
+    document.addEventListener('pointerdown', startMusic, { once: true, passive: true });
+    document.addEventListener('keydown', startMusic, { once: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrame);
+      } else {
+        animationFrame = requestAnimationFrame(drawFrame);
+      }
+    });
+  </script>
+</body>
+</html>
